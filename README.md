@@ -8,31 +8,31 @@ An end-to-end computational geomechanics and plasticity framework implementing *
 
 ---
 
-## 📌 Table of Contents
-- [Overview](#-overview)
-- [Theoretical Formulation](#-theoretical-formulation)
+## Table of Contents
+- [Overview](#overview)
+- [Theoretical Formulation](#theoretical-formulation)
   - [Yield Criterion & Hardening Law](#1-yield-criterion--hardening-law)
   - [Non-Associated Plastic Potential](#2-non-associated-plastic-potential)
   - [Plastic Multiplier & Consistency Condition](#3-plastic-multiplier--consistency-condition)
-- [Numerical Stress Integration Scheme](#-numerical-stress-integration-scheme)
-- [Abaqus FEA Benchmark Model](#-abaqus-fea-benchmark-model)
+- [Numerical Stress Integration Scheme](#numerical-stress-integration-scheme)
+- [Abaqus FEA Benchmark Model](#abaqus-fea-benchmark-model)
   - [Boundary Value Problem (Strip Footing)](#boundary-value-problem-strip-footing)
   - [Calibrated Material Properties](#calibrated-material-properties)
-- [Results & Verification](#-results--verification)
+- [Results & Verification](#results--verification)
   - [1. Load–Displacement Curve](#1-loaddisplacement-curve)
   - [2. Deviatoric & Volumetric Stress–Strain Responses](#2-deviatoric--volumetric-stressstrain-responses)
   - [3. Stress Path in $p\text{--}q$ Space](#3-stress-path-in-pq-space)
   - [4. Numerical Error & Convergence](#4-numerical-error--convergence)
   - [5. Full-Field Finite Element Contours](#5-full-field-finite-element-contours)
-- [Repository Structure & File Breakdown](#-repository-structure--file-breakdown)
+- [Repository Structure & File Breakdown](#repository-structure--file-breakdown)
   - [Directory Tree](#directory-tree)
   - [Detailed File Descriptions](#detailed-file-descriptions)
-- [Getting Started](#-getting-started)
-- [References](#-references)
+- [Getting Started](#getting-started)
+- [References](#references)
 
 ---
 
-## 🔬 Overview
+## Overview
 
 Constitutive modeling of granular soils and frictional aggregates requires accounting for pressure-dependent shear strength, irreversible plastic dilatancy, and work hardening. This repository contains:
 1. **Analytical & Numerical Stress Integration**: An explicit Forward-Euler integration driver with automatic adaptive sub-stepping and yield-surface drift correction.
@@ -42,7 +42,7 @@ Constitutive modeling of granular soils and frictional aggregates requires accou
 
 ---
 
-## 📐 Theoretical Formulation
+## Theoretical Formulation
 
 ### 1. Yield Criterion & Hardening Law
 
@@ -92,7 +92,7 @@ $$H = \frac{\mathrm{d}\sigma_c}{\mathrm{d}\bar{\varepsilon}^p}\left(1 - \frac{1}
 
 ---
 
-## ⚙️ Numerical Stress Integration Scheme
+## Numerical Stress Integration Scheme
 
 The continuum point is subjected to the extracted total strain increments $\Delta\boldsymbol{\varepsilon}$ over discrete time steps:
 
@@ -124,7 +124,7 @@ The continuum point is subjected to the extracted total strain increments $\Delt
 
 ---
 
-## 🏗️ Abaqus FEA Benchmark Model
+## Abaqus FEA Benchmark Model
 
 ### Boundary Value Problem (Strip Footing)
 - **Domain Dimensions**: $15\text{ m}$ (width) $\times 12\text{ m}$ (depth) modeling a semi-infinite half-space using symmetry.
@@ -163,7 +163,7 @@ $$\begin{array}{c|c}
 
 ---
 
-## 📊 Results & Verification
+## Results & Verification
 
 ### 1. Load–Displacement Curve
 The load-settlement response at the footing centreline demonstrates initial elastic stiffness transitioning smoothly into plastic yielding and hardening as the soil shear zone develops under the footing edge.
@@ -203,7 +203,7 @@ Pointwise discrepancy between Abaqus (implicit return mapping) and the standalon
 
 ---
 
-## 📂 Repository Structure & File Breakdown
+## Repository Structure & File Breakdown
 
 ### Directory Tree
 ```text
@@ -254,7 +254,7 @@ Pointwise discrepancy between Abaqus (implicit return mapping) and the standalon
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Prerequisites
 Ensure you have Python 3.8+ installed with standard scientific packages:
@@ -284,7 +284,7 @@ abaqus python src/extract_results.py
 
 ---
 
-## 📚 References
+## References
 1. **Rondon, O., et al. (2009)**. *Constitutive Modeling of Unbound Granular Materials under Cyclic Triaxial Loading*.
 2. **Drucker, D. C., & Prager, W. (1952)**. *Soil mechanics and plastic analysis or limit design*. Quarterly of Applied Mathematics, 10(2), 157-165.
 3. **Simo, J. C., & Hughes, T. J. (2006)**. *Computational Inelasticity*. Springer Science & Business Media.
@@ -292,5 +292,5 @@ abaqus python src/extract_results.py
 
 ---
 
-## 📄 License
+## License
 This project is open-source under the [MIT License](LICENSE).
