@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual environments
+.env/
+env/
+venv/
+ENV/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Abaqus generated scratch, log, message, status, restart & temporary files
+*.lck
+*.log
+*.msg
+*.sta
+*.dat
+*.prt
+*.sim
+*.rec
+*.pac
+*.abq
+*.sel
+*.rpy
+*.rpy.*
+abaqus.rpt
+abaqus.rec
+*~
+
+# Generated local run outputs (optional keep/ignore)
+python_stress_results.csv
+comparison_plot.png
