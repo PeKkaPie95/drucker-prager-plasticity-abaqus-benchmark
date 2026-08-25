@@ -24,7 +24,9 @@ An end-to-end computational geomechanics and plasticity framework implementing *
   - [3. Stress Path in $p\text{--}q$ Space](#3-stress-path-in-pq-space)
   - [4. Numerical Error & Convergence](#4-numerical-error--convergence)
   - [5. Full-Field Finite Element Contours](#5-full-field-finite-element-contours)
-- [Repository Structure](#-repository-structure)
+- [Repository Structure & File Breakdown](#-repository-structure--file-breakdown)
+  - [Directory Tree](#directory-tree)
+  - [Detailed File Descriptions](#detailed-file-descriptions)
 - [Getting Started](#-getting-started)
 - [References](#-references)
 
@@ -166,7 +168,7 @@ $$\begin{array}{c|c}
 ### 1. Load–Displacement Curve
 The load-settlement response at the footing centreline demonstrates initial elastic stiffness transitioning smoothly into plastic yielding and hardening as the soil shear zone develops under the footing edge.
 
-![Load Displacement Curve](Fig1_LoadDisplacement.png)
+![Load Displacement Curve](assets/Fig1_LoadDisplacement.png)
 
 ---
 
@@ -175,21 +177,21 @@ Comparison between the explicit Euler stress integration driver and Abaqus FEA r
 
 | Deviatoric Response ($q\text{ vs }\varepsilon_q$) | Volumetric Response ($p\text{ vs }\varepsilon_v$) |
 | :---: | :---: |
-| ![Deviatoric Stress-Strain](Fig2_DeviatoricStressStrain.png) | ![Volumetric Stress-Strain](Fig3_VolumetricStressStrain.png) |
+| ![Deviatoric Stress-Strain](assets/Fig2_DeviatoricStressStrain.png) | ![Volumetric Stress-Strain](assets/Fig3_VolumetricStressStrain.png) |
 
 ---
 
 ### 3. Stress Path in $p\text{--}q$ Space
 The stress trajectory moves through the elastic domain until intersecting the initial yield surface ($d_0 = 86\text{ kPa}, \beta = 54^\circ$) and subsequently expands outward toward the ultimate failure envelope.
 
-![Stress Path in p-q space](Fig4_StressPath_pq.png)
+![Stress Path in p-q space](assets/Fig4_StressPath_pq.png)
 
 ---
 
 ### 4. Numerical Error & Convergence
 Pointwise discrepancy between Abaqus (implicit return mapping) and the standalone Python implementation (forward Euler with drift correction):
 
-![Error Plots](Fig5_ErrorPlots.png)
+![Error Plots](assets/Fig5_ErrorPlots.png)
 
 ---
 
@@ -197,40 +199,65 @@ Pointwise discrepancy between Abaqus (implicit return mapping) and the standalon
 
 | von Mises Stress Field ($\sigma_{vm}$) | Equivalent Plastic Strain ($\text{PEEQ}$) |
 | :---: | :---: |
-| ![Mises Stress Contour](Mises_Contour.png) | ![PEEQ Contour](PEEQ_Contour.png) |
+| ![Mises Stress Contour](assets/Mises_Contour.png) | ![PEEQ Contour](assets/PEEQ_Contour.png) |
 
 ---
 
-## 📂 Repository Structure
+## 📂 Repository Structure & File Breakdown
 
+### Directory Tree
 ```text
 .
-├── README.md                      # Comprehensive project documentation
-├── requirements.txt               # Python package dependencies
-├── .gitignore                     # Git ignore rules for Python & Abaqus
-├── stress_integration.py          # Standalone Drucker-Prager stress integration driver
-├── generate_plots.py              # Benchmark & comparison visualization script
-├── extract_results.py             # Abaqus Python script for ODB history extraction
-├── Job-1.inp                      # Abaqus FEA input deck
-├── Job-1.odb                      # Abaqus output database
-├── load_displacement.txt          # Extracted footing settlement & reaction force data
-├── strain_history.txt             # Extracted Gauss-point strain tensor history
-├── ce637.pdf                      # Full project term paper report
-├── Fig1_LoadDisplacement.png      # Load-displacement curve
-├── Fig2_DeviatoricStressStrain.png# Deviatoric stress-strain comparison
-├── Fig3_VolumetricStressStrain.png# Volumetric stress-strain comparison
-├── Fig4_StressPath_pq.png         # p-q stress path diagram
-├── Fig5_ErrorPlots.png            # Pointwise numerical error evolution
-├── Mises_Contour.png              # Full-field von Mises contour
-└── PEEQ_Contour.png               # Full-field plastic strain contour
+├── src/                               # Core Python numerical algorithms & post-processing
+│   ├── stress_integration.py          # Standalone Drucker-Prager stress integration driver
+│   ├── generate_plots.py              # Automated benchmark & comparison plotting suite
+│   └── extract_results.py             # Abaqus Python API script for ODB extraction
+├── data/                              # Extracted FEA data & strain histories
+│   ├── load_displacement.txt          # Footing vertical settlement (U2) and reaction force (RF2)
+│   └── strain_history.txt             # Time-series Gauss-point strain tensor (E11, E22, E33, E12)
+├── abaqus/                            # FEA model databases and input definitions
+│   ├── Job-1.inp                      # Complete Abaqus FE input deck (mesh, steps, boundary conditions)
+│   ├── Job-1.odb                      # Abaqus binary output database (simulation results)
+│   └── Ce637_Final.cae                # Abaqus/CAE complete geometric model & mesh database
+├── assets/                            # High-resolution benchmark figures and contour plots
+│   ├── Fig1_LoadDisplacement.png      # Boundary load-displacement plot
+│   ├── Fig2_DeviatoricStressStrain.png# Deviatoric stress-strain comparison (Abaqus vs Python)
+│   ├── Fig3_VolumetricStressStrain.png# Volumetric stress-strain comparison (Abaqus vs Python)
+│   ├── Fig4_StressPath_pq.png         # p-q invariant stress path diagram
+│   ├── Fig5_ErrorPlots.png            # Pointwise stress error convergence history
+│   ├── Mises_Contour.png              # Abaqus von Mises stress field contour
+│   └── PEEQ_Contour.png               # Abaqus equivalent plastic strain (PEEQ) contour
+├── docs/                              # Comprehensive documentation & reports
+│   └── CE637_Project_Report.pdf       # Full academic project report / term paper
+├── .gitignore                         # Git exclusion rules for Python & Abaqus temp files
+├── requirements.txt                   # Minimal Python package dependencies
+├── LICENSE                            # MIT License
+└── README.md                          # Main project documentation
 ```
+
+---
+
+### Detailed File Descriptions
+
+| Directory / File | Description & Purpose |
+| :--- | :--- |
+| **`src/stress_integration.py`** | Standalone Python module that receives arbitrary strain histories and integrates the elastoplastic constitutive relations using Forward Euler with adaptive sub-stepping and consistency drift correction. |
+| **`src/generate_plots.py`** | Script that loads extracted FEA data, executes the Python stress integration driver, compares both datasets, calculates error metrics, and outputs all verification figures into `assets/`. |
+| **`src/extract_results.py`** | Abaqus Python API script that inspects `abaqus/Job-1.odb`, identifies the critical integration point under the footing, and writes `strain_history.txt` and `load_displacement.txt` into `data/`. |
+| **`data/strain_history.txt`** | Tabular CSV file storing the full history of the strain tensor ($\varepsilon_{11}, \varepsilon_{22}, \varepsilon_{33}, \varepsilon_{12}$) and Abaqus stress components at Gauss Point 1 of the representative soil element. |
+| **`data/load_displacement.txt`** | Tabular CSV file containing pseudo-time, footing centreline settlement ($U_2$ in meters), and half-width reaction force ($RF_2$ in Newtons). |
+| **`abaqus/Job-1.inp`** | Text-based Abaqus input deck specifying the geometry, 4-node plane strain mesh (`CPE4R`), material definitions (`*DRUCKER PRAGER`, `*DRUCKER PRAGER HARDENING`), and boundary loading. |
+| **`abaqus/Job-1.odb`** | Abaqus binary output database generated after executing the non-linear simulation. |
+| **`abaqus/Ce637_Final.cae`** | Complete Abaqus/CAE model database for interactive GUI inspection, geometry modifications, and meshing. |
+| **`docs/CE637_Project_Report.pdf`** | Comprehensive academic report detailing the continuum mechanics theory, literature review, finite element formulation, calibration, and numerical findings. |
+| **`assets/*.png`** | Publication-quality verification plots (300 DPI) generated for the report and README visualization. |
 
 ---
 
 ## 🚀 Getting Started
 
 ### 1. Prerequisites
-Ensure you have Python 3.8+ installed with standard scientific libraries:
+Ensure you have Python 3.8+ installed with standard scientific packages:
 ```bash
 pip install -r requirements.txt
 ```
@@ -238,20 +265,21 @@ pip install -r requirements.txt
 ### 2. Run Standalone Stress Integration
 To execute the numerical stress integration driver over the strain history:
 ```bash
-python stress_integration.py
+python src/stress_integration.py
 ```
-This generates `python_stress_results.csv` and displays the stress comparison.
+This generates `python_stress_results.csv` and outputs stress comparison metrics.
 
 ### 3. Generate Benchmark Plots
 To reproduce all 5 publication-ready verification figures:
 ```bash
-python generate_plots.py
+python src/generate_plots.py
 ```
+Figures will be saved directly to the `assets/` directory.
 
-### 4. (Optional) Extract Data from Abaqus ODB
-If you modify the finite element mesh or boundary conditions in Abaqus:
+### 4. (Optional) Re-extract Data from Abaqus ODB
+If you rerun the Abaqus finite element analysis and generate a new `.odb`:
 ```bash
-abaqus python extract_results.py
+abaqus python src/extract_results.py
 ```
 
 ---

@@ -108,11 +108,25 @@ def compute_normals(sigma):
 
 def dp_driver():
     print("Starting Stress Integration (Explicit Euler)...")
-    if not os.path.exists("strain_history.txt"):
-        print("strain_history.txt not found. Please run the Abaqus model or mock generator first.")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    possible_paths = [
+        os.path.join(base_dir, '..', 'data', 'strain_history.txt'),
+        os.path.join(base_dir, 'data', 'strain_history.txt'),
+        os.path.join(base_dir, 'strain_history.txt'),
+        'data/strain_history.txt',
+        'strain_history.txt'
+    ]
+    strain_file = None
+    for p in possible_paths:
+        if os.path.exists(p):
+            strain_file = p
+            break
+            
+    if strain_file is None:
+        print("strain_history.txt not found in data/ or current directory.")
         return
         
-    df = pd.read_csv('strain_history.txt')
+    df = pd.read_csv(strain_file)
     
     # Output arrays
     sigma_history = np.zeros((len(df), 4))

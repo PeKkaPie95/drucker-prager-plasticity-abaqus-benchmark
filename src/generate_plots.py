@@ -32,10 +32,20 @@ import os, sys
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
-FINAL_DIR   = os.path.join(os.path.dirname(SCRIPT_DIR), 'Final_Model')
-STRAIN_FILE = os.path.join(FINAL_DIR, 'strain_history.txt')
-LD_FILE     = os.path.join(FINAL_DIR, 'load_displacement.txt')
-OUT_DIR     = FINAL_DIR
+ROOT_DIR    = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
+
+def find_file(filename, subfolders=['data', '.', 'Final_Model']):
+    for sf in subfolders:
+        p1 = os.path.join(ROOT_DIR, sf, filename)
+        if os.path.exists(p1): return p1
+        p2 = os.path.join(SCRIPT_DIR, sf, filename)
+        if os.path.exists(p2): return p2
+    return os.path.join(ROOT_DIR, 'data', filename)
+
+STRAIN_FILE = find_file('strain_history.txt')
+LD_FILE     = find_file('load_displacement.txt')
+OUT_DIR     = os.path.join(ROOT_DIR, 'assets') if os.path.exists(os.path.join(ROOT_DIR, 'assets')) else os.path.join(ROOT_DIR, '.')
+os.makedirs(OUT_DIR, exist_ok=True)
 
 # ── Material constants (Group 6) ──────────────────────────────────────────────
 E_MOD  = 60e6       # Pa
